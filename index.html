@@ -43,6 +43,8 @@ h1{font-weight:500;font-size:clamp(18px,3.2vw,28px);letter-spacing:.35em;margin:
 .route i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:7px solid var(--lamp);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
 .flight time{font-size:clamp(18px,3.4vw,22px);font-weight:500;font-variant-numeric:tabular-nums}
 .flight time small{font-size:12px;color:var(--sub);font-weight:300;margin-left:.4em}
+.flight.wide{grid-column:1/-1;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.flight.wide .route{max-width:320px}
 @media (max-width:420px){.flights{grid-template-columns:1fr}}
 </style>
 </head>
@@ -56,11 +58,13 @@ h1{font-weight:500;font-size:clamp(18px,3.2vw,28px);letter-spacing:.35em;margin:
   <div class="hm" id="hmBox">
     <div><b id="h">--</b><span>小時</span></div>
     <div><b id="m">--</b><span>分鐘</span></div>
+    <div><b id="s">--</b><span>秒</span></div>
   </div>
   <section class="trip" aria-label="航班資訊">
     <div class="flights">
       <div class="flight"><em>CX449</em><div class="route"><div><b>KHH</b><small>高雄</small></div><i></i><div><b>HKG</b><small>香港</small></div></div><time>07:15<small>起飛</small></time></div>
       <div class="flight"><em>CX407</em><div class="route"><div><b>TPE</b><small>桃園</small></div><i></i><div><b>HKG</b><small>香港</small></div></div><time>08:20<small>起飛</small></time></div>
+      <div class="flight wide"><em>CX586</em><div class="route"><div><b>HKG</b><small>香港</small></div><i></i><div><b>CTS</b><small>新千歲</small></div></div><time>12:20–17:50</time></div>
     </div>
   </section>
   <div class="done" id="done">出發囉！</div>
@@ -68,7 +72,7 @@ h1{font-weight:500;font-size:clamp(18px,3.2vw,28px);letter-spacing:.35em;margin:
 <script>
 (function(){
   var target=new Date('2027-02-20T07:15:00+08:00').getTime();
-  var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m');
+  var d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
   function tick(){
     var diff=target-Date.now();
     if(diff<=0){
@@ -81,6 +85,7 @@ h1{font-weight:500;font-size:clamp(18px,3.2vw,28px);letter-spacing:.35em;margin:
     d.textContent=Math.floor(mins/1440);
     h.textContent=String(Math.floor(mins%1440/60)).padStart(2,'0');
     m.textContent=String(mins%60).padStart(2,'0');
+    s.textContent=String(Math.floor(diff/1000)%60).padStart(2,'0');
   }
   tick(); setInterval(tick,1000);
 })();
